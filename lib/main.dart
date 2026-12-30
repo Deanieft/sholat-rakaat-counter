@@ -7,11 +7,10 @@ import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'pose_rakaat_detector.dart';
 
-late List<CameraDescription> _cameras;
+List<CameraDescription> _cameras = [];
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  _cameras = await availableCameras();
   runApp(const SholatCounterApp());
 }
 
@@ -188,6 +187,7 @@ class _PrayerCameraScreenState extends State<PrayerCameraScreen> {
   }
 
   Future<void> _initCamera() async {
+    _cameras = await availableCameras();
     if (_cameras.isEmpty) return;
     // Gunakan kamera depan agar mudah memantau layar, atau belakang jika tersedia
     final camera = _cameras.firstWhere(
